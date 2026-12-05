@@ -1,0 +1,54 @@
+name: Build Portable Windows App
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-portable:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Fetch VPN core and Iranian rule-sets
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./scripts/fetch-deps.ps1
+
+      - name: Run unit tests
+        run: dotnet test AeroUS.sln -c Release
+
+      - name: Publish self-contained portable app
+        run: dotnet publish src/AeroUS.App/AeroUS.App.csproj -c Release -r win-x64 --self-contained true -o ./publish
+
+      - name: Verify required runtime files
+        shell: pwsh
+        run: |
+          $required = @(
+            "./publish/AeroUS.exe",
+            "./publish/core/sing-box.exe",
+            "./publish/core/wintun.dll",
+            "./publish/rules/geosite-ir.srs",
+            "./publish/rules/geoip-ir.srs",
+            "./publish/profile.example.json"
+          )
+          foreach ($file in $required) {
+            if (-not (Test-Path $file)) {
+              Write-Error "Missing required file: $file"
+              exit 1
+            }
+          }
+
+      - name: Upload Portable Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AeroUS-Portable-win-x64
+          path: ./publish/
