@@ -1,0 +1,507 @@
+<Window x:Class="AeroUS.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AeroUS"
+        Width="360"
+        Height="520"
+        MinWidth="360"
+        MaxWidth="360"
+        MinHeight="520"
+        MaxHeight="520"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        Background="Transparent"
+        Foreground="#F3F6FA"
+        ShowInTaskbar="True"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        WindowStartupLocation="CenterScreen"
+        SourceInitialized="MainWindow_SourceInitialized"
+        Loaded="MainWindow_Loaded"
+        StateChanged="MainWindow_StateChanged"
+        Closing="MainWindow_Closing">
+  <Window.Resources>
+    <SolidColorBrush x:Key="WindowSurfaceBrush" Color="#ED0D1521" />
+    <SolidColorBrush x:Key="PanelSurfaceBrush" Color="#A615202D" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#58D4F4" />
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F1F5F9" />
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#AAB7C6" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#708095" />
+    <SolidColorBrush x:Key="SeparatorBrush" Color="#29394B" />
+
+    <Style x:Key="WindowControlButtonStyle" TargetType="{x:Type Button}">
+      <Setter Property="Width" Value="30" />
+      <Setter Property="Height" Value="30" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+      <Setter Property="FontFamily" Value="Segoe UI" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border x:Name="ControlSurface"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="9">
+              <ContentPresenter HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                RecognizesAccessKey="True" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="ControlSurface" Property="Background" Value="#202B394A" />
+                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="ControlSurface" Property="Background" Value="#35425365" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="IpRevealButtonStyle" TargetType="{x:Type Button}">
+      <Setter Property="Height" Value="28" />
+      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="Background" Value="#201A2634" />
+      <Setter Property="BorderBrush" Value="#29394B" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Focusable" Value="True" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border x:Name="IpButtonSurface"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="9"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                RecognizesAccessKey="True" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="IpButtonSurface" Property="Background" Value="#30253649" />
+                <Setter TargetName="IpButtonSurface" Property="BorderBrush" Value="#49617A91" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="IpButtonSurface" Property="Background" Value="#40304358" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="ConnectionActionButtonStyle" TargetType="{x:Type Button}">
+      <Setter Property="Width" Value="122" />
+      <Setter Property="Height" Value="122" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Background" Value="#E8131D2B" />
+      <Setter Property="BorderBrush" Value="#46566A7E" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border x:Name="ActionSurface"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="64">
+              <Grid>
+                <Ellipse Margin="7"
+                         Stroke="#184FD8F4"
+                         StrokeThickness="1" />
+                <ContentPresenter HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  RecognizesAccessKey="True" />
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="ActionSurface" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                <Setter TargetName="ActionSurface" Property="Background" Value="#F01A293A" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="ActionSurface" Property="Background" Value="#F0213448" />
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="ActionSurface" Property="Opacity" Value="0.72" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Border x:Name="WindowFrame"
+          Background="{StaticResource WindowSurfaceBrush}"
+          BorderBrush="#39FFFFFF"
+          BorderThickness="1"
+          CornerRadius="22"
+          ClipToBounds="True">
+    <Grid Margin="20,17,20,18">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <!-- Header: identity, static-IP reveal, and custom window controls. -->
+      <Grid Grid.Row="0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+          <Border Height="44"
+                  Background="Transparent"
+                  Cursor="SizeAll"
+                  MouseLeftButtonDown="HeaderDragArea_MouseLeftButtonDown">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="40" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Border Width="38"
+                      Height="38"
+                      Background="#1B2A3B"
+                      CornerRadius="12"
+                      VerticalAlignment="Center">
+                <TextBlock Text="A"
+                           FontFamily="Segoe UI Semibold"
+                           FontSize="20"
+                           Foreground="{StaticResource AccentBrush}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+              </Border>
+              <StackPanel Grid.Column="1"
+                          Margin="11,0,0,0"
+                          VerticalAlignment="Center">
+                <TextBlock Text="AeroUS"
+                           FontSize="15"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource PrimaryTextBrush}" />
+                <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                  <Ellipse Width="6"
+                           Height="6"
+                           Margin="0,0,6,0"
+                           Fill="{StaticResource AccentBrush}"
+                           VerticalAlignment="Center" />
+                  <TextBlock Text="US  •  STATIC IP"
+                             FontSize="9"
+                             FontWeight="SemiBold"
+                             Foreground="{StaticResource SecondaryTextBrush}"
+                             VerticalAlignment="Center" />
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <Button x:Name="IpRevealButton"
+                  Style="{StaticResource IpRevealButtonStyle}"
+                  HorizontalAlignment="Left"
+                  Margin="49,5,0,0"
+                  Click="IpRevealButton_Click"
+                  ToolTip="Click to reveal the current IP address"
+                  AutomationProperties.Name="Reveal the current IP address">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock Text="IP"
+                         FontSize="9"
+                         FontWeight="Bold"
+                         Foreground="{StaticResource MutedTextBrush}"
+                         VerticalAlignment="Center" />
+              <Border Width="1"
+                      Height="12"
+                      Margin="8,0"
+                      Background="{StaticResource SeparatorBrush}" />
+              <TextBlock x:Name="IpAddressText"
+                         Text="•••.•••.•••.•••"
+                         FontSize="10"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource PrimaryTextBrush}"
+                         VerticalAlignment="Center" />
+              <TextBlock x:Name="IpVisibilityGlyph"
+                         Text="◉"
+                         Margin="8,0,0,0"
+                         FontSize="11"
+                         Foreground="{StaticResource AccentBrush}"
+                         VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="5,1,0,0">
+          <Button x:Name="MinimizeButton"
+                  Style="{StaticResource WindowControlButtonStyle}"
+                  Content="–"
+                  Click="MinimizeButton_Click"
+                  ToolTip="Minimize to tray"
+                  AutomationProperties.Name="Minimize AeroUS to tray" />
+          <Button x:Name="CloseToTrayButton"
+                  Style="{StaticResource WindowControlButtonStyle}"
+                  Margin="4,0,0,0"
+                  Content="×"
+                  Click="CloseToTrayButton_Click"
+                  ToolTip="Close to tray"
+                  AutomationProperties.Name="Close AeroUS to tray" />
+        </StackPanel>
+      </Grid>
+
+      <!-- Center action: animated status ring and connection action. -->
+      <Grid Grid.Row="1" Margin="0,8,0,9">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Grid Width="190" Height="190">
+            <Ellipse x:Name="PulseRing"
+                     Width="188"
+                     Height="188"
+                     Stroke="#2458D4F4"
+                     StrokeThickness="1"
+                     Opacity="0.24"
+                     RenderTransformOrigin="0.5,0.5">
+              <Ellipse.RenderTransform>
+                <ScaleTransform ScaleX="0.97" ScaleY="0.97" />
+              </Ellipse.RenderTransform>
+            </Ellipse>
+            <Ellipse Width="166"
+                     Height="166"
+                     Stroke="#29394D61"
+                     StrokeThickness="1.1" />
+            <Path x:Name="AnimatedRingArc"
+                  Width="166"
+                  Height="166"
+                  Data="M 83,7 A 76,76 0 1 1 43,18"
+                  Fill="Transparent"
+                  Stroke="{StaticResource AccentBrush}"
+                  StrokeThickness="2.5"
+                  StrokeStartLineCap="Round"
+                  StrokeEndLineCap="Round"
+                  RenderTransformOrigin="0.5,0.5">
+              <Path.RenderTransform>
+                <RotateTransform Angle="0" />
+              </Path.RenderTransform>
+            </Path>
+            <Button x:Name="ConnectionActionButton"
+                    Style="{StaticResource ConnectionActionButtonStyle}"
+                    Click="ConnectionActionButton_Click"
+                    ToolTip="Connect or disconnect AeroUS">
+              <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="⏻"
+                           FontFamily="Segoe UI Symbol"
+                           FontSize="31"
+                           Foreground="{StaticResource AccentBrush}"
+                           HorizontalAlignment="Center" />
+                <TextBlock x:Name="ConnectionActionText"
+                           Text="CONNECT"
+                           Margin="0,3,0,0"
+                           FontSize="9"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource PrimaryTextBrush}"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </Grid>
+
+          <TextBlock x:Name="ConnectionStatusText"
+                     Text="DISCONNECTED"
+                     Margin="0,13,0,0"
+                     FontSize="11"
+                     FontWeight="Bold"
+                     Foreground="{StaticResource AccentBrush}"
+                     HorizontalAlignment="Center" />
+          <StackPanel x:Name="ConnectionHintPanel"
+                      Orientation="Horizontal"
+                      HorizontalAlignment="Center"
+                      Margin="0,6,0,0">
+            <Ellipse x:Name="ConnectionStatusDot"
+                     Width="5"
+                     Height="5"
+                     Margin="0,0,7,0"
+                     Fill="#7D8A9A"
+                     VerticalAlignment="Center" />
+            <TextBlock x:Name="ConnectionHintText"
+                       Text="Your tunnel is not active"
+                       FontSize="10"
+                       Foreground="{StaticResource SecondaryTextBrush}"
+                       VerticalAlignment="Center" />
+          </StackPanel>
+
+          <Border x:Name="ProfileNoticePanel"
+                  Width="280"
+                  MaxHeight="78"
+                  Margin="0,9,0,0"
+                  Padding="10,7"
+                  Background="#351A2634"
+                  BorderBrush="#5C8AA7B8"
+                  BorderThickness="1"
+                  CornerRadius="10"
+                  Visibility="Collapsed">
+            <StackPanel>
+              <TextBlock x:Name="ProfileNoticeTitleText"
+                         Text="PROFILE SETUP"
+                         FontSize="8"
+                         FontWeight="Bold"
+                         Foreground="#F3C96B" />
+              <ScrollViewer MaxHeight="48"
+                            Margin="0,4,0,0"
+                            VerticalScrollBarVisibility="Auto"
+                            HorizontalScrollBarVisibility="Disabled">
+                <TextBlock x:Name="ProfileNoticeText"
+                           TextWrapping="Wrap"
+                           FontSize="9"
+                           LineHeight="13"
+                           Foreground="{StaticResource PrimaryTextBrush}" />
+              </ScrollViewer>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+
+      <!-- Footer telemetry: download, upload, and latency. -->
+      <Border Grid.Row="2"
+              Background="{StaticResource PanelSurfaceBrush}"
+              BorderBrush="#26384A5D"
+              BorderThickness="1"
+              CornerRadius="15"
+              Padding="14,12">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid Grid.Row="0">
+            <TextBlock Text="SESSION TELEMETRY"
+                       FontSize="9"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource MutedTextBrush}"
+                       VerticalAlignment="Center" />
+            <TextBlock Text="—"
+                       FontSize="11"
+                       Foreground="{StaticResource MutedTextBrush}"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       ToolTip="No active telemetry session" />
+          </Grid>
+          <Grid Grid.Row="1" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="1" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="1" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="↓"
+                           Margin="0,0,5,0"
+                           FontSize="11"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource AccentBrush}" />
+                <TextBlock Text="DOWNLOAD"
+                           FontSize="8"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource MutedTextBrush}" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                <TextBlock x:Name="DownloadValueText"
+                           Text="—"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource PrimaryTextBrush}" />
+                <TextBlock Text="Mbps"
+                           Margin="4,0,0,2"
+                           FontSize="9"
+                           Foreground="{StaticResource SecondaryTextBrush}"
+                           VerticalAlignment="Bottom" />
+              </StackPanel>
+            </StackPanel>
+
+            <Border Grid.Column="1"
+                    Width="1"
+                    Height="34"
+                    Background="{StaticResource SeparatorBrush}"
+                    VerticalAlignment="Center" />
+
+            <StackPanel Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Margin="10,0,0,0">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="↑"
+                           Margin="0,0,5,0"
+                           FontSize="11"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource AccentBrush}" />
+                <TextBlock Text="UPLOAD"
+                           FontSize="8"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource MutedTextBrush}" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                <TextBlock x:Name="UploadValueText"
+                           Text="—"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource PrimaryTextBrush}" />
+                <TextBlock Text="Mbps"
+                           Margin="4,0,0,2"
+                           FontSize="9"
+                           Foreground="{StaticResource SecondaryTextBrush}"
+                           VerticalAlignment="Bottom" />
+              </StackPanel>
+            </StackPanel>
+
+            <Border Grid.Column="3"
+                    Width="1"
+                    Height="34"
+                    Background="{StaticResource SeparatorBrush}"
+                    VerticalAlignment="Center" />
+
+            <StackPanel Grid.Column="4"
+                        VerticalAlignment="Center"
+                        Margin="10,0,0,0">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="◷"
+                           Margin="0,0,5,0"
+                           FontSize="11"
+                           Foreground="{StaticResource AccentBrush}" />
+                <TextBlock Text="PING"
+                           FontSize="8"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource MutedTextBrush}" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                <TextBlock x:Name="PingValueText"
+                           Text="—"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource PrimaryTextBrush}" />
+                <TextBlock Text="ms"
+                           Margin="4,0,0,2"
+                           FontSize="9"
+                           Foreground="{StaticResource SecondaryTextBrush}"
+                           VerticalAlignment="Bottom" />
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+</Window>
