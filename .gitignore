@@ -1,0 +1,17 @@
+# Third-party/runtime binaries (downloaded by scripts/fetch-deps.ps1)
+/core/sing-box.exe
+/core/wintun.dll
+/rules/*.srs
+*.srs
+
+# Build and portable publish output
+**/bin/
+**/obj/
+bin/
+obj/
+/publish/
+
+# Sensitive or runtime-generated data
+profile.json
+profile.runtime.json
+cache.db
