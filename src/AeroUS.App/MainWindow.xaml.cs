@@ -211,10 +211,9 @@ public partial class MainWindow : Window
                 true)
         };
 
-        if (Resources["AccentBrush"] is SolidColorBrush accentBrush)
-        {
-            accentBrush.Color = accentColor;
-        }
+        // Resource brushes may be frozen by WPF. Replace the shared resource rather than
+        // mutating its Freezable instance; DynamicResource consumers in XAML follow the replacement.
+        Resources["AccentBrush"] = new SolidColorBrush(accentColor);
 
         ConnectionStatusDot.Fill = new SolidColorBrush(accentColor);
         ConnectionStatusText.Text = statusLabel;
