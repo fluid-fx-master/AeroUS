@@ -129,7 +129,7 @@
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="ActionSurface" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                <Setter TargetName="ActionSurface" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
                 <Setter TargetName="ActionSurface" Property="Background" Value="#F01A293A" />
               </Trigger>
               <Trigger Property="IsPressed" Value="True">
@@ -183,7 +183,7 @@
                 <TextBlock Text="A"
                            FontFamily="Segoe UI Semibold"
                            FontSize="20"
-                           Foreground="{StaticResource AccentBrush}"
+                           Foreground="{DynamicResource AccentBrush}"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center" />
               </Border>
@@ -198,7 +198,7 @@
                   <Ellipse Width="6"
                            Height="6"
                            Margin="0,0,6,0"
-                           Fill="{StaticResource AccentBrush}"
+                           Fill="{DynamicResource AccentBrush}"
                            VerticalAlignment="Center" />
                   <TextBlock Text="US  •  STATIC IP"
                              FontSize="9"
@@ -237,7 +237,7 @@
                          Text="◉"
                          Margin="8,0,0,0"
                          FontSize="11"
-                         Foreground="{StaticResource AccentBrush}"
+                         Foreground="{DynamicResource AccentBrush}"
                          VerticalAlignment="Center" />
             </StackPanel>
           </Button>
@@ -288,7 +288,7 @@
                   Height="166"
                   Data="M 83,7 A 76,76 0 1 1 43,18"
                   Fill="Transparent"
-                  Stroke="{StaticResource AccentBrush}"
+                  Stroke="{DynamicResource AccentBrush}"
                   StrokeThickness="2.5"
                   StrokeStartLineCap="Round"
                   StrokeEndLineCap="Round"
@@ -305,7 +305,7 @@
                 <TextBlock Text="⏻"
                            FontFamily="Segoe UI Symbol"
                            FontSize="31"
-                           Foreground="{StaticResource AccentBrush}"
+                           Foreground="{DynamicResource AccentBrush}"
                            HorizontalAlignment="Center" />
                 <TextBlock x:Name="ConnectionActionText"
                            Text="CONNECT"
@@ -323,7 +323,7 @@
                      Margin="0,13,0,0"
                      FontSize="11"
                      FontWeight="Bold"
-                     Foreground="{StaticResource AccentBrush}"
+                     Foreground="{DynamicResource AccentBrush}"
                      HorizontalAlignment="Center" />
           <StackPanel x:Name="ConnectionHintPanel"
                       Orientation="Horizontal"
@@ -413,7 +413,7 @@
                            Margin="0,0,5,0"
                            FontSize="11"
                            FontWeight="Bold"
-                           Foreground="{StaticResource AccentBrush}" />
+                           Foreground="{DynamicResource AccentBrush}" />
                 <TextBlock Text="DOWNLOAD"
                            FontSize="8"
                            FontWeight="SemiBold"
@@ -447,7 +447,7 @@
                            Margin="0,0,5,0"
                            FontSize="11"
                            FontWeight="Bold"
-                           Foreground="{StaticResource AccentBrush}" />
+                           Foreground="{DynamicResource AccentBrush}" />
                 <TextBlock Text="UPLOAD"
                            FontSize="8"
                            FontWeight="SemiBold"
@@ -480,7 +480,7 @@
                 <TextBlock Text="◷"
                            Margin="0,0,5,0"
                            FontSize="11"
-                           Foreground="{StaticResource AccentBrush}" />
+                           Foreground="{DynamicResource AccentBrush}" />
                 <TextBlock Text="PING"
                            FontSize="8"
                            FontWeight="SemiBold"
